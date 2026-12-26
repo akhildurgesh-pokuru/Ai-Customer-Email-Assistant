@@ -2,13 +2,13 @@ from unittest.mock import patch
 
 from pydantic import SecretStr
 
-from app.config import Settings
+from app.config.config import Settings
 
-from app.llm import get_llm
+from app.llm.llm import get_llm
 
 
-@patch("app.llm.get_settings")
-@patch("app.llm.ChatGoogleGenerativeAI")
+@patch("app.llm.llm.get_settings")
+@patch("app.llm.llm.ChatGoogleGenerativeAI")
 def test_get_llm(mock_model, mock_settings):
 
     get_llm.cache_clear()
@@ -36,8 +36,8 @@ def test_get_llm(mock_model, mock_settings):
         get_llm.cache_clear()
 
 
-@patch("app.llm.get_settings")
-@patch("app.llm.ChatGoogleGenerativeAI")
+@patch("app.llm.llm.get_settings")
+@patch("app.llm.llm.ChatGoogleGenerativeAI")
 def test_llm_caching(mock_model, mock_settings):
 
     get_llm.cache_clear()

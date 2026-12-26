@@ -3,16 +3,16 @@ from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
-from app.api import app
+from app.api.api import app
 
-from app.schemas import (
+from app.schemas.schemas import (
     CustomerEmail,
     EmailAnalysis,
     ReplyDraft,
     EmailResponse
 )
 
-from app.exceptions import (
+from app.exceptions.exceptions import (
     EmailAssistantError,
     RetryExhaustedError
 )
@@ -84,7 +84,7 @@ def test_health_check():
 
 def test_process_customer_email():
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.return_value = EXPECTED_RESPONSE
 
@@ -107,7 +107,7 @@ def test_process_customer_email():
 
 def test_service_layer_integration():
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.return_value = EXPECTED_RESPONSE
 
@@ -142,7 +142,7 @@ def test_missing_email_body():
 
     }
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         response = client.post(
 
@@ -169,7 +169,7 @@ def test_empty_email_body():
 
     }
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         response = client.post(
 
@@ -196,7 +196,7 @@ def test_whitespace_email_body():
 
     }
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         response = client.post(
 
@@ -215,7 +215,7 @@ def test_whitespace_email_body():
 
 def test_retry_exhausted_error():
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.side_effect = RetryExhaustedError(
             "Email analysis failed after 2 attempts."
@@ -245,7 +245,7 @@ def test_retry_exhausted_error():
 
 def test_email_assistant_error():
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.side_effect = EmailAssistantError(
             "Email processing failed."
@@ -270,7 +270,7 @@ def test_email_assistant_error():
 
 def test_unexpected_error():
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.side_effect = ConnectionError(
             "Gemini connection failed."
@@ -333,7 +333,7 @@ def test_multiple_email_requests():
 
     )
 
-    with patch("app.api.process_email") as mock_service:
+    with patch("app.api.api.process_email") as mock_service:
 
         mock_service.side_effect = [
 

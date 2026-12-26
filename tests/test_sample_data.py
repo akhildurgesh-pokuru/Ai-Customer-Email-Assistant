@@ -1,6 +1,6 @@
-from app.schemas import CustomerEmail
-from app.sample_emails import SAMPLE_EMAILS
-from app.guidelines import COMPANY_GUIDELINES
+from app.schemas.schemas import CustomerEmail
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
+from app.guidelines.guidelines import COMPANY_GUIDELINES
 
 
 def test_sample_emails_exist():

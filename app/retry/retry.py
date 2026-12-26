@@ -9,7 +9,7 @@ from langchain_core.exceptions import OutputParserException
 
 from langchain_core.runnables import Runnable
 
-from app.exceptions import (
+from app.exceptions.exceptions import (
     StructuredOutputError,
     RetryExhaustedError
 )
@@ -17,20 +17,28 @@ from app.exceptions import (
 
 logger = logging.getLogger(__name__)
 
-
+# represents a type that inherits from Pydantic's BaseModel either like Email Analysis or Reply draft
 T = TypeVar("T", bound=BaseModel)
 
 
-# Generate feedback based on the validation error
-
+# The responsibility of this function is to convert a Python exception into meaningful instructions that Gemini can understand
+# instead of just generating response again we send the previous error to the model, so it does not repeat
 def build_validation_feedback(error: Exception) -> str:
 
     if isinstance(error, ValidationError):
 
+        # this stores info about every field that failed validation
         details = []
 
+        # erros() provided by pydantic to retrieve detailed info about validation erros
+        #  {
+        # "loc": ("sentiment",),
+        # "type": "literal_error",
+        # "input": "angry"
+        # }
         for item in error.errors():
 
+            # extracts the field name [loc] after joining it gives sentiment
             field = ".".join(
                 str(part) for part in item["loc"]
             )
@@ -45,6 +53,7 @@ def build_validation_feedback(error: Exception) -> str:
             + ". Correct these fields using the required schema."
         )
 
+    # this executes when type is not validation error
     return (
         "The previous response could not be parsed into "
         "the required schema. Return all required fields "
@@ -59,7 +68,7 @@ def invoke_with_retry(
     input_data: dict,
     schema: type[T],
     operation: str
-) -> T:
+) -> T:       # here T represents Email Analysis as we are calling from chains.py we are passing data of type email analysis
 
     feedback = ""
 
@@ -70,7 +79,7 @@ def invoke_with_retry(
         try:
 
             current_input = {
-                **input_data,
+                **input_data,    # it is dictionary unpacking used to pass all key value pairs from a dictionary of input data
                 "validation_feedback": feedback
             }
 
@@ -82,6 +91,8 @@ def invoke_with_retry(
                     "No structured response was returned."
                 )
 
+            # it is handling 2 scenario's , either gemini returns pydantic object or dictionary, it it results
+            # pydantic it converts into json using dumps, or else it gives the result
             validated_result = schema.model_validate(
                 result.model_dump()
                 if isinstance(result, BaseModel)

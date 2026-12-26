@@ -1,7 +1,7 @@
 
 from pydantic import BaseModel
 
-from app.schemas import EmailResponse
+from app.schemas.schemas import EmailResponse
 
 from evaluation.dataset import EvaluationCase
 

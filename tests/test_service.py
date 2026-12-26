@@ -3,17 +3,17 @@ from unittest.mock import patch, Mock
 
 import pytest
 
-from app.service import process_email
+from app.service.service import process_email
 
-from app.schemas import (
+from app.schemas.schemas import (
     EmailAnalysis,
     ReplyDraft,
     EmailResponse
 )
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
-from app.exceptions import RetryExhaustedError
+from app.exceptions.exceptions import RetryExhaustedError
 
 
 # Sample validated email analysis
@@ -42,9 +42,9 @@ def test_process_email():
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             mock_analysis.return_value = EXPECTED_ANALYSIS
 
@@ -65,9 +65,9 @@ def test_process_email_arguments():
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             mock_analysis.return_value = EXPECTED_ANALYSIS
 
@@ -91,9 +91,9 @@ def test_process_email_execution_order():
 
     manager = Mock()
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             manager.attach_mock(
                 mock_analysis,
@@ -128,9 +128,9 @@ def test_analysis_failure():
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             mock_analysis.side_effect = RetryExhaustedError(
                 "Email analysis failed after 2 attempts."
@@ -154,9 +154,9 @@ def test_reply_failure():
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             mock_analysis.return_value = EXPECTED_ANALYSIS
 
@@ -185,9 +185,9 @@ def test_response_serialization():
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.service.analyze_email") as mock_analysis:
+    with patch("app.service.service.analyze_email") as mock_analysis:
 
-        with patch("app.service.generate_reply") as mock_reply:
+        with patch("app.service.service.generate_reply") as mock_reply:
 
             mock_analysis.return_value = EXPECTED_ANALYSIS
 

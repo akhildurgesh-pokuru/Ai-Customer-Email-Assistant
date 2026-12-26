@@ -7,7 +7,7 @@ from pathlib import Path
 
 from datetime import datetime, timezone
 
-from app.service import process_email
+from app.service.service import process_email
 
 from evaluation.dataset import EVALUATION_DATASET
 

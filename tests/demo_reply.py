@@ -1,7 +1,7 @@
 
-from app.chains import analyze_email, generate_reply
+from app.chains.chains import analyze_email, generate_reply
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
 
 # Select a customer email

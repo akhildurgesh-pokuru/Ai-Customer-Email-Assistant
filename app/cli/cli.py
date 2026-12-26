@@ -1,13 +1,13 @@
 
 from pydantic import ValidationError
 
-from app.schemas import CustomerEmail, EmailResponse
+from app.schemas.schemas import CustomerEmail, EmailResponse
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
-from app.service import process_email
+from app.service.service import process_email
 
-from app.exceptions import EmailAssistantError
+from app.exceptions.exceptions import EmailAssistantError
 
 
 # Display the main application menu

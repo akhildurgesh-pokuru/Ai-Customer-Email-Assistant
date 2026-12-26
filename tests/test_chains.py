@@ -3,11 +3,11 @@ from unittest.mock import patch, Mock
 
 from langchain_core.runnables import RunnableLambda
 
-from app.chains import get_analysis_chain, analyze_email
+from app.chains.chains import get_analysis_chain, analyze_email
 
-from app.schemas import EmailAnalysis
+from app.schemas.schemas import EmailAnalysis
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
 
 # Test 1 - Verify the construction of the analysis chain
@@ -18,7 +18,7 @@ def test_get_analysis_chain():
 
     try:
 
-        with patch("app.chains.get_llm") as mock_get_llm:
+        with patch("app.chains.chains.get_llm") as mock_get_llm:
 
             mock_llm = Mock()
 
@@ -55,7 +55,7 @@ def test_analyze_email():
         key_details=["Duplicate payment"]
     )
 
-    with patch("app.chains.get_analysis_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_analysis_chain") as mock_get_chain:
 
         mock_chain = Mock()
 
@@ -110,7 +110,7 @@ def test_analysis_chain_execution():
 
     try:
 
-        with patch("app.chains.get_llm") as mock_get_llm:
+        with patch("app.chains.chains.get_llm") as mock_get_llm:
 
             mock_llm = Mock()
 

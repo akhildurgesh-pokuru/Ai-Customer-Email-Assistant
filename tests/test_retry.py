@@ -5,11 +5,11 @@ import pytest
 
 from langchain_core.exceptions import OutputParserException
 
-from app.retry import invoke_with_retry
+from app.retry.retry import invoke_with_retry
 
-from app.exceptions import RetryExhaustedError
+from app.exceptions.exceptions import RetryExhaustedError
 
-from app.schemas import EmailAnalysis
+from app.schemas.schemas import EmailAnalysis
 
 
 # Valid structured response

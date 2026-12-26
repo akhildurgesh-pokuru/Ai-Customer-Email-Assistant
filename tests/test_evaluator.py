@@ -1,5 +1,5 @@
 
-from app.schemas import (
+from app.schemas.schemas import (
     EmailAnalysis,
     ReplyDraft,
     EmailResponse

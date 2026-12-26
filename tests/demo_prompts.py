@@ -1,8 +1,8 @@
-from app.prompts import ANALYSIS_PROMPT, REPLY_PROMPT
+from app.prompts.prompts import ANALYSIS_PROMPT, REPLY_PROMPT
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
-from app.schemas import EmailAnalysis
+from app.schemas.schemas import EmailAnalysis
 
 
 # Select a sample email

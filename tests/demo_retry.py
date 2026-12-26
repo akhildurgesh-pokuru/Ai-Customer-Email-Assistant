@@ -3,9 +3,9 @@ import logging
 
 from langchain_core.runnables import RunnableLambda
 
-from app.retry import invoke_with_retry
+from app.retry.retry import invoke_with_retry
 
-from app.schemas import EmailAnalysis
+from app.schemas.schemas import EmailAnalysis
 
 
 logging.basicConfig(level=logging.WARNING)

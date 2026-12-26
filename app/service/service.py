@@ -1,7 +1,7 @@
 
-from app.chains import analyze_email, generate_reply
+from app.chains.chains import analyze_email, generate_reply
 
-from app.schemas import CustomerEmail, EmailResponse
+from app.schemas.schemas import CustomerEmail, EmailResponse
 
 
 # Process the complete customer email workflow

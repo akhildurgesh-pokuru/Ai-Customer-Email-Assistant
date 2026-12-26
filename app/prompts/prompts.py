@@ -1,6 +1,6 @@
 
 from langchain_core.prompts import ChatPromptTemplate
-from app.guidelines import COMPANY_GUIDELINES
+from app.guidelines.guidelines import COMPANY_GUIDELINES
 
 # Email Analysis Prompt
 # from_messages is used to construct prompt template with combination of system, human and ai messages

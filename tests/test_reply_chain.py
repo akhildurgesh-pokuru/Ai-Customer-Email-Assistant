@@ -3,14 +3,14 @@ from unittest.mock import patch, Mock
 
 from langchain_core.runnables import RunnableLambda
 
-from app.chains import (
+from app.chains.chains import (
     get_reply_chain,
     generate_reply
 )
 
-from app.schemas import EmailAnalysis, ReplyDraft
+from app.schemas.schemas import EmailAnalysis, ReplyDraft
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
 
 # Test 1 - Verify the construction of the reply chain
@@ -21,7 +21,7 @@ def test_get_reply_chain():
 
     try:
 
-        with patch("app.chains.get_llm") as mock_get_llm:
+        with patch("app.chains.chains.get_llm") as mock_get_llm:
 
             mock_llm = Mock()
 
@@ -64,7 +64,7 @@ def test_generate_reply():
         needs_human_review=True
     )
 
-    with patch("app.chains.get_reply_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_reply_chain") as mock_get_chain:
 
         mock_chain = Mock()
 
@@ -109,7 +109,7 @@ def test_high_urgency_requires_human_review():
         needs_human_review=False
     )
 
-    with patch("app.chains.get_reply_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_reply_chain") as mock_get_chain:
 
         mock_get_chain.return_value.invoke.return_value = ai_reply
 
@@ -138,7 +138,7 @@ def test_refund_requires_human_review():
         needs_human_review=False
     )
 
-    with patch("app.chains.get_reply_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_reply_chain") as mock_get_chain:
 
         mock_get_chain.return_value.invoke.return_value = ai_reply
 
@@ -167,7 +167,7 @@ def test_low_risk_reply():
         needs_human_review=False
     )
 
-    with patch("app.chains.get_reply_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_reply_chain") as mock_get_chain:
 
         mock_get_chain.return_value.invoke.return_value = ai_reply
 
@@ -210,7 +210,7 @@ def test_reply_chain_execution():
 
     try:
 
-        with patch("app.chains.get_llm") as mock_get_llm:
+        with patch("app.chains.chains.get_llm") as mock_get_llm:
 
             mock_llm = Mock()
 
@@ -249,7 +249,7 @@ def test_billing_requires_human_review():
         needs_human_review=False
     )
 
-    with patch("app.chains.get_reply_chain") as mock_get_chain:
+    with patch("app.chains.chains.get_reply_chain") as mock_get_chain:
 
         mock_get_chain.return_value.invoke.return_value = ai_reply
 

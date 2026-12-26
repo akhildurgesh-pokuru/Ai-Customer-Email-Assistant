@@ -3,7 +3,7 @@ from pydantic import BaseModel
 
 from typing import Literal
 
-from app.schemas import CustomerEmail
+from app.schemas.schemas import CustomerEmail
 
 
 # Define the structure of an evaluation case

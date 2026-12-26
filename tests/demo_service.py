@@ -1,7 +1,7 @@
 
-from app.service import process_email
+from app.service.service import process_email
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
 
 # Select a sample customer email

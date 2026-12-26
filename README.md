@@ -161,7 +161,7 @@ Never commit the actual .env file to version control.
 ## Run the CLI Application
 
 ```bash
-python3 -m app.cli
+python3 -m app.cli.cli
 ```
 
 The CLI allows users to select a predefined customer
@@ -170,7 +170,7 @@ email or enter a custom email for AI processing.
 ## Run the FastAPI Application
 
 ```bash
-python3 -m uvicorn app.api:app --reload
+python3 -m uvicorn app.api.api:app --reload
 ```
 
 Swagger UI:

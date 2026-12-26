@@ -2,7 +2,7 @@
 # this file contains the sample emails , to validate sameple emails using the customer email schema
 # test the sample data before integrating with gemini
 
-from app.schemas import CustomerEmail
+from app.schemas.schemas import CustomerEmail
 
 SAMPLE_EMAILS : list[CustomerEmail] = [
 

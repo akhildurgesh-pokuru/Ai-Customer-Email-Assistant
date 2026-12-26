@@ -1,7 +1,7 @@
 
 from unittest.mock import patch
 
-from app.cli import (
+from app.cli.cli import (
     display_menu,
     select_sample_email,
     enter_new_email,
@@ -10,16 +10,16 @@ from app.cli import (
     main
 )
 
-from app.schemas import (
+from app.schemas.schemas import (
     CustomerEmail,
     EmailAnalysis,
     ReplyDraft,
     EmailResponse
 )
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
-from app.exceptions import RetryExhaustedError
+from app.exceptions.exceptions import RetryExhaustedError
 
 
 # Sample complete response
@@ -165,7 +165,7 @@ def test_handle_email(capsys):
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.cli.process_email") as mock_service:
+    with patch("app.cli.cli.process_email") as mock_service:
 
         mock_service.return_value = EXPECTED_RESPONSE
 
@@ -186,7 +186,7 @@ def test_handle_email_failure(capsys):
 
     email = SAMPLE_EMAILS[0]
 
-    with patch("app.cli.process_email") as mock_service:
+    with patch("app.cli.cli.process_email") as mock_service:
 
         mock_service.side_effect = RetryExhaustedError(
             "Email analysis failed after 2 attempts."
@@ -247,7 +247,7 @@ def test_multiple_email_processing():
         ]
     ):
 
-        with patch("app.cli.handle_email") as mock_handler:
+        with patch("app.cli.cli.handle_email") as mock_handler:
 
             main()
 

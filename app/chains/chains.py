@@ -1,10 +1,10 @@
 
-from app.prompts import ANALYSIS_PROMPT, REPLY_PROMPT
-from app.llm import get_llm
+from app.prompts.prompts import ANALYSIS_PROMPT, REPLY_PROMPT
+from app.llm.llm import get_llm
 from functools import lru_cache
 from langchain_core.runnables import Runnable
-from app.schemas import EmailAnalysis, CustomerEmail, ReplyDraft
-from app.retry import invoke_with_retry
+from app.schemas.schemas import EmailAnalysis, CustomerEmail, ReplyDraft
+from app.retry.retry import invoke_with_retry
 
 
 @lru_cache

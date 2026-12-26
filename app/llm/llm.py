@@ -1,5 +1,5 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
-from app.config import get_settings
+from app.config.config import get_settings
 from functools import lru_cache
 
 # for repeated call lru_cache does not create the new object, it returns the existing created object 

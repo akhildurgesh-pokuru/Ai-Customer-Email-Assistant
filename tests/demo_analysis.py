@@ -1,7 +1,7 @@
 
-from app.chains import analyze_email
+from app.chains.chains import analyze_email
 
-from app.sample_emails import SAMPLE_EMAILS
+from app.sample_emails.sample_emails import SAMPLE_EMAILS
 
 
 email = SAMPLE_EMAILS[0]
